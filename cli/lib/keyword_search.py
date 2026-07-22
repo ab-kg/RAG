@@ -1,11 +1,11 @@
 from .search_utils import DEFAULT_SEARCH_LIMIT , load_movies , load_stopwords
-import string
+import string 
 import math 
-from nltk.stem import PorterStemmer
-import pickle 
+from nltk.stem import PorterStemmer 
+import pickle  
 import string 
 import os 
-from collections import defaultdict , Counter
+from collections import defaultdict , Counter 
 
 from .search_utils import (
     CACHE_DIR,
@@ -240,5 +240,4 @@ def bm25_tf_command(doc_id : int , term : str , k1 = BM25_K1 , b = BM25_B) -> fl
 
 
 # Questions to myself 
-
 # Why do we load and unload the data from disk ? Why can't we just use it from the memory , data structure

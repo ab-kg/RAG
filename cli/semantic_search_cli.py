@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 
-from lib.semantic_search import embed_text ,  verify_embeddings ,embed_query_text , SemanticSearch 
-from lib.search_utils import load_movies
-import argparse
-import re 
+from lib.semantic_search import embed_text ,  verify_embeddings , embed_query_text , SemanticSearch 
+from lib.search_utils import load_movies 
+import argparse 
+import re  
 
 
 def chunk_text(text , chunk_size=200 , overlap =0 ):
@@ -13,7 +13,7 @@ def chunk_text(text , chunk_size=200 , overlap =0 ):
     if overlap >= chunk_size:
         raise ValueError("overlap must be smaller than chunk_size")
 
-    i =0 
+    i = 0 
     step = chunk_size - overlap 
 
     while i < len(words):
@@ -36,16 +36,12 @@ def  semantic_chunk_text(text , max_chunk_size=4 , overlap = 0 ):
     i = 0 
     step = max_chunk_size - overlap 
 
-    while i < len(sentences):
+    while i < len(sentences): 
         chunk_sentences = sentences[i:i + max_chunk_size]
         chunk = " ".join(chunk_sentences)
         chunks.append(chunk)
         i += step
-
     return chunks 
-
-
-
 
 def main():
     parser = argparse.ArgumentParser(description="Semantic Search CLI")
@@ -87,9 +83,10 @@ def main():
         case "semantic_chunk":
             texts = args.text
             size = args.max_chunk_size
-            overlap =args.overlap 
+            overlap = args.overlap 
             chunks = semantic_chunk_text(texts , size , overlap )
-
+            print(f"Semantically Chunking {len(texts)} characters " )
+            
             for i , ch in enumerate(chunks , 1):
                 print(f"{i}. {ch}")
     
@@ -114,7 +111,6 @@ def main():
 
         case _:
             parser.print_help()
-
 
 if __name__ == "__main__":
     main()

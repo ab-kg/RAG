@@ -5,7 +5,6 @@ from pathlib import Path
 from sentence_transformers import SentenceTransformer
 from .search_utils import load_movies 
 
-
 class SemanticSearch:
     def __init__(self):
         # Load embedding model
@@ -20,13 +19,12 @@ class SemanticSearch:
 
         for doc in documents:
             self.document_map[doc["id"]] = doc 
-        
+
         movie_strings = [ f"{doc["title"]}: {doc['description']}" for doc in documents ]
         self.embeddings = self.model.encode(movie_strings , show_progress_bar = True)
 
         Path("cache").mkdir(exist_ok=True)
         np.save("cache/movie_embeddings.npy" , self.embeddings)
-
         return self.embeddings
 
     def search(self , query , limit = 1  ) :
@@ -66,20 +64,18 @@ class SemanticSearch:
         self.document_map = {}
 
         for doc in documents:
-            self.document_map[doc["id"]] = doc 
-        
+            self.document_map[doc["id"]] = doc
+
         cache_file = Path("cache/movie_embeddings.npy")
 
         if cache_file.exists():
             self.embeddings = np.load(cache_file)
-
             if len(self.embeddings) == len(documents):
                 return self.embeddings
-        
+            
         return self.build_embeddings(documents)
     
     def generate_embedding(self, text):
-        
         if len(text) == 0 :
             raise ValueError("intput cannot be empty")
         
@@ -97,8 +93,8 @@ def cosine_similarity(vec1, vec2):
 
     if norm1 == 0 or norm2 == 0:
         return 0.0
-
     return dot_product / (norm1 * norm2)
+
 
 def embed_query_text(query: str):
     search = SemanticSearch()
@@ -108,11 +104,12 @@ def embed_query_text(query: str):
     print(f"First 5 dimensions: {embedding[:5]}")
     print(f"Shape: {embedding.shape}")
 
+
 def verify_embeddings():
     search = SemanticSearch()
     documents = load_movies()
     embeddings = search.load_or_create_embeddings(documents)
-
+    
     print(f"len of embeddings : {embeddings.shape}")
     print(f"Number of docs:   {len(documents)}")
     print(f"Embeddings shape: {embeddings.shape[0]} vectors in {embeddings.shape[1]} dimensions")
